@@ -41,4 +41,9 @@ export const exercises = [
       },
     ],
   },
+  {
+    id: "tirage-vertical",
+    name: "Tirage Vertical",
+    performances: [],
+  },
 ];
