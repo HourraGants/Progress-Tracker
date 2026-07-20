@@ -1,16 +1,17 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Route, Routes } from "react-router";
+import HomePage from "./pages/HomePage";
+import ExerciseDetailPage from "./pages/ExerciseDetailPage";
 
 function App() {
   return (
-    <main className="min-h-screen bg-slate-100 p-8">
-      <h1 className="text-3xl font-bold text-slate-900">
-        Progress Tracker
-      </h1>
-    </main>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+
+      <Route
+        path="/exercises/:exerciseId"
+        element={<ExerciseDetailPage />}
+      />
+    </Routes>
   );
 }
 
