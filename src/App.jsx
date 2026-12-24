@@ -52,9 +52,15 @@ function App() {
     );
   };
 
+  function handleAddExercise(newExercise) {
+    setExercises((prevExercises) => {
+      return [...prevExercises, newExercise];
+    })
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<HomePage exercises={exercises} />} />
+      <Route path="/" element={<HomePage exercises={exercises} onAddExercise={handleAddExercise} />} />
 
       <Route
         path="/exercises/:exerciseId"

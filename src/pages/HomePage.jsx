@@ -1,6 +1,16 @@
+import { useState } from "react";
 import ExerciseCard from "../components/ExerciseCard";
+import ExerciseForm from "../components/ExerciseForm";
 
-function HomePage({ exercises }) {
+function HomePage({ exercises, onAddExercise }) {
+
+  const [showForm, setShowForm] = useState(false);
+
+  function handleAddExercise(newExercise) {
+    onAddExercise(newExercise);
+    setShowForm(false);
+  }
+
   return (
     <main className="min-h-screen bg-slate-50 p-6">
       <div className="mx-auto max-w-3xl">
@@ -22,6 +32,14 @@ function HomePage({ exercises }) {
             />
           ))}
         </div>
+        <div className="mt-8">
+          <button className="rounded-xl bg-slate-900 px-4 py-2 text-white" onClick={() => setShowForm(!showForm)}>
+            Ajouter un exercice
+          </button>
+        </div>
+
+        {showForm && <ExerciseForm onAddExercise={handleAddExercise} />}
+
       </div>
     </main>
   );
