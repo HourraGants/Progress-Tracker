@@ -19,6 +19,12 @@ function PerformanceForm({ onAddPerformance }) {
     };
 
     onAddPerformance(newPerformance);
+
+    setFormData({
+      date: "",
+      weight: "",
+      reps: "",
+    });
   }
 
   return (

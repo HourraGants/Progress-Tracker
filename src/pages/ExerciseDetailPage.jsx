@@ -1,26 +1,19 @@
 import { Link, useParams } from "react-router";
-import { exercises } from "../data/exercices";
 import PerformanceForm from "../components/PerformanceForm";
 import { useState } from "react";
 
-function ExerciseDetailPage() {
+function ExerciseDetailPage({ exercises, onAddPerformance }) {
   const { exerciseId } = useParams();
 
   const exercise = exercises.find(
     (item) => item.id === exerciseId
   );
 
-  const [performances, setPerformances] = useState(
-    exercise.performances
-  );
-
   const [showForm, setShowForm] = useState(false);
 
   function handleAddPerformance(newPerformance) {
-    setPerformances([
-      newPerformance,
-      ...performances,
-    ]);
+    onAddPerformance(exerciseId, newPerformance);
+    setShowForm(false);
   }
 
   if (!exercise) {
@@ -34,6 +27,8 @@ function ExerciseDetailPage() {
       </main>
     );
   }
+
+  const performances = exercise.performances;
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8">

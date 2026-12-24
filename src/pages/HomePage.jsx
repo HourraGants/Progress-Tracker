@@ -1,7 +1,6 @@
-import { exercises } from "../data/exercices";
 import ExerciseCard from "../components/ExerciseCard";
 
-function HomePage() {
+function HomePage({ exercises }) {
   return (
     <main className="min-h-screen bg-slate-50 p-6">
       <div className="mx-auto max-w-3xl">
