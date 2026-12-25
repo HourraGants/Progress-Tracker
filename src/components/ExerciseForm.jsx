@@ -1,18 +1,32 @@
 import { useState } from "react";
 
-function ExerciseForm({ onAddExercise }) {
+function ExerciseForm({ onAddExercise, onUpdateExercise, initialName = "", isEditing = false, onCancel }) {
 
-    const [name, setName] = useState("");
+    const [name, setName] = useState(initialName);
 
     
     function handleSubmit(event) {
       event.preventDefault();
 
+      const trimmedName = name.trim();
+
+      if (!trimmedName) {
+        return;
+      }
+
+      if (isEditing) {
+        onUpdateExercise(trimmedName);
+      } else {
+
       const newExercise = {
         id: crypto.randomUUID(),
-        name: name,
+        name: trimmedName,
         performances: [],
       };
+
+      onAddExercise(newExercise);
+      setName("");
+      }
       
 
     onAddExercise(newExercise);
@@ -25,13 +39,18 @@ function ExerciseForm({ onAddExercise }) {
         type="text"
         placeholder="Exercice"
         value={name}
+        required
         onChange={(event) =>
           setName(event.target.value)
         }
       />
 
       <button type="submit">
-        Enregistrer
+        {isEditing ? "Modifier" : "Enregistrer"}
+      </button>
+
+      <button type="button" onClick={onCancel}>
+        Annuler
       </button>
     </form>
   );

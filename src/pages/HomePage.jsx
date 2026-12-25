@@ -38,7 +38,7 @@ function HomePage({ exercises, onAddExercise }) {
           </button>
         </div>
 
-        {showForm && <ExerciseForm onAddExercise={handleAddExercise} />}
+        {showForm && <ExerciseForm onAddExercise={handleAddExercise} onCancel={() => setShowForm(false)}/>}
 
       </div>
     </main>
