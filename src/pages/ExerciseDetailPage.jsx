@@ -1,26 +1,52 @@
-import { Link, useParams } from "react-router";
-import { exercises } from "../data/exercices";
-import PerformanceForm from "../components/PerformanceForm";
+import { Link, useParams, useNavigate } from "react-router";
 import { useState } from "react";
+import PerformanceForm from "../components/PerformanceForm";
+import ExerciseForm from "../components/ExerciseForm";
 
-function ExerciseDetailPage() {
+function ExerciseDetailPage({ exercises, onAddPerformance, onDeleteExercise, onDeletePerformance, onUpdateExercise, onUpdatePerformance }) {
   const { exerciseId } = useParams();
+  const navigate = useNavigate();
 
   const exercise = exercises.find(
     (item) => item.id === exerciseId
   );
 
-  const [performances, setPerformances] = useState(
-    exercise.performances
-  );
-
   const [showForm, setShowForm] = useState(false);
+  const [showEditForm, setShowEditForm] = useState(false);
+  const [editingPerformance, setEditingPerformance] = useState(null);
 
   function handleAddPerformance(newPerformance) {
-    setPerformances([
-      newPerformance,
-      ...performances,
-    ]);
+    onAddPerformance(exerciseId, newPerformance);
+    setShowForm(false);
+  }
+
+  function handleDeleteExercise() {
+    const confirmDelete = window.confirm(`Voulez-vous vraiment supprimer ${exercise.name} et toutes ses performances ?`)
+    if (confirmDelete) {
+      onDeleteExercise(exerciseId);
+      navigate("/")
+    };
+  }
+
+  function handleDeletePerformance(performanceId) {
+    const confirmDelete = window.confirm(`Voulez-vous vraiment supprimer cette performance ?`)
+    if (confirmDelete) {
+      onDeletePerformance(exerciseId, performanceId);
+    }
+  }
+
+  function handleUpdateExercise(newName) {
+    onUpdateExercise(exerciseId, newName);
+    setShowEditForm(false);
+  }
+
+  function handleUpdatePerformance(updatedPerformance) {
+    onUpdatePerformance(
+      exerciseId,editingPerformance.id,
+      updatedPerformance
+    );
+
+    setEditingPerformance(null);
   }
 
   if (!exercise) {
@@ -34,6 +60,8 @@ function ExerciseDetailPage() {
       </main>
     );
   }
+
+  const performances = exercise.performances;
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8">
@@ -57,13 +85,23 @@ function ExerciseDetailPage() {
               </p>
             </div>
 
-            <button className="rounded-xl bg-slate-900 px-4 py-2 text-white" onClick={() => setShowForm(!showForm)}>
+            <button className="rounded-xl bg-slate-900 px-4 py-2 text-white" onClick={() => {setShowForm(!showForm); setShowEditForm(false); setEditingPerformance(null);}}>
               Ajouter une performance
+            </button>
+            <button className="rounded-xl bg-slate-900 px-4 py-2 text-white" onClick={handleDeleteExercise}>
+              Supprimer l'exercice
+            </button>
+            <button
+              onClick={() => {setShowEditForm(!showEditForm); setShowForm(false); setEditingPerformance(null);}}
+            >
+              Modifier l'exercice
             </button>
           </div>
         </section>
 
-        {showForm && <PerformanceForm onAddPerformance={handleAddPerformance} />}
+        {showForm && <PerformanceForm onAddPerformance={handleAddPerformance} onCancel={() => setShowForm(false)}/>}
+        {showEditForm && (<ExerciseForm initialName={exercise.name} isEditing={true} onUpdateExercise={handleUpdateExercise} onCancel={() => setShowEditForm(false)}/>)}
+        {editingPerformance && (<PerformanceForm key={editingPerformance.id} initialPerformance={editingPerformance} isEditing={true} onUpdatePerformance={handleUpdatePerformance} onCancel={() => setEditingPerformance(null)}/>)}
 
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-semibold text-slate-900">
@@ -86,8 +124,20 @@ function ExerciseDetailPage() {
                       {performance.date}
                     </p>
                   </div>
+                  <button
+                    onClick={() => handleDeletePerformance(performance.id)}
+                  >
+                    Supprimer
+                  </button>
+
+                  <button
+                    onClick={() => {setEditingPerformance(performance); setShowForm(false); setShowEditForm(false);}}
+                  >
+                    Modifier
+                  </button>
                 </div>
               ))
+              
             ) : (
               <p className="font-medium text-slate-500">
                 Aucune performance enregistrée.
