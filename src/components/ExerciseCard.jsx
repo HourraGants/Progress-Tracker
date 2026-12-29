@@ -1,7 +1,8 @@
 import { Link } from "react-router";
+import { sortPerformances } from "../utils/sortPerformances";
 
 function ExerciseCard({ exercise }) {
-  const lastPerformance = exercise.performances[0];
+  const lastPerformance = sortPerformances(exercise.performances)[0];
 
   return (
     <Link
