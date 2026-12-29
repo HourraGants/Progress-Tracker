@@ -2,6 +2,8 @@ import { Link, useParams, useNavigate } from "react-router";
 import { useState } from "react";
 import PerformanceForm from "../components/PerformanceForm";
 import ExerciseForm from "../components/ExerciseForm";
+import { sortPerformances } from "../utils/sortPerformances";
+import ProgressChart from "../components/ProgressChart";
 
 function ExerciseDetailPage({ exercises, onAddPerformance, onDeleteExercise, onDeletePerformance, onUpdateExercise, onUpdatePerformance }) {
   const { exerciseId } = useParams();
@@ -61,7 +63,7 @@ function ExerciseDetailPage({ exercises, onAddPerformance, onDeleteExercise, onD
     );
   }
 
-  const performances = exercise.performances;
+  const performances = sortPerformances(exercise.performances);
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-8">
@@ -102,6 +104,12 @@ function ExerciseDetailPage({ exercises, onAddPerformance, onDeleteExercise, onD
         {showForm && <PerformanceForm onAddPerformance={handleAddPerformance} onCancel={() => setShowForm(false)}/>}
         {showEditForm && (<ExerciseForm initialName={exercise.name} isEditing={true} onUpdateExercise={handleUpdateExercise} onCancel={() => setShowEditForm(false)}/>)}
         {editingPerformance && (<PerformanceForm key={editingPerformance.id} initialPerformance={editingPerformance} isEditing={true} onUpdatePerformance={handleUpdatePerformance} onCancel={() => setEditingPerformance(null)}/>)}
+        
+        {performances.length > 0 && (
+          <section className="rounded-xl bg-white p-6">
+            <ProgressChart performances={performances} />
+          </section>
+        )}
 
         <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-semibold text-slate-900">
